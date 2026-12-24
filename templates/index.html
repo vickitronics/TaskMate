@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskMate | My Tasks</title>
+    <meta name="description" content="TaskMate helps you organize your daily tasks and track your progress.">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="#" class="logo">Task<span>Mate</span><span class="logo-dot">.</span></a>
+
+            <p class="menu-label">WORKSPACE</p>
+
+            <nav class="navigation" aria-label="Task filters">
+                <button class="nav-link active" data-filter="all" type="button">
+                    <span class="nav-icon">▤</span>
+                    <span>All Tasks</span>
+                    <span class="nav-count" id="all-nav-count">0</span>
+                </button>
+
+                <button class="nav-link" data-filter="pending" type="button">
+                    <span class="nav-icon">◷</span>
+                    <span>Pending</span>
+                    <span class="nav-count" id="pending-nav-count">0</span>
+                </button>
+
+                <button class="nav-link" data-filter="completed" type="button">
+                    <span class="nav-icon">✓</span>
+                    <span>Completed</span>
+                    <span class="nav-count" id="completed-nav-count">0</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="tip-icon">✦</div>
+                <h3>Small steps matter.</h3>
+                <p>Make progress one task at a time.</p>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                Your personal workspace
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div class="welcome">
+                    <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+                    <h1>My Tasks<span class="heading-dot">.</span></h1>
+                    <p class="subtitle">Plan your day. Get things done.</p>
+                </div>
+
+                <div class="profile" aria-label="TaskMate profile">
+                    <span>T</span>
+                </div>
+            </header>
+
+            <!-- Statistics -->
+            <section class="stats" aria-label="Task statistics">
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <p>Total Tasks</p>
+                        <span class="stat-icon total-icon">▤</span>
+                    </div>
+                    <h2 id="total-count">0</h2>
+                    <p class="stat-description">All your tasks</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <p>Pending</p>
+                        <span class="stat-icon pending-icon">◷</span>
+                    </div>
+                    <h2 id="pending-count">0</h2>
+                    <p class="stat-description">Still to be done</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <p>Completed</p>
+                        <span class="stat-icon completed-icon">✓</span>
+                    </div>
+                    <h2 id="completed-count">0</h2>
+                    <p class="stat-description">Tasks finished</p>
+                </article>
+            </section>
+
+            <!-- Tasks panel -->
+            <section class="task-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">STAY PRODUCTIVE</p>
+                        <h2 id="task-heading">Today's Tasks</h2>
+                        <p class="section-description">
+                            Every accomplishment starts with a small step.
+                        </p>
+                    </div>
+
+                    <span class="date-label" id="current-date">Your task list</span>
+                </div>
+
+                <!-- Add task form -->
+                <form id="task-form" class="task-form">
+                    <label class="sr-only" for="task-input">New task</label>
+
+                    <span class="input-icon" aria-hidden="true">＋</span>
+
+                    <input
+                        type="text"
+                        id="task-input"
+                        name="task"
+                        placeholder="What do you need to do?"
+                        maxlength="120"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" class="add-button">
+                        <span>＋</span> Add Task
+                    </button>
+                </form>
+
+                <!-- Task list: JavaScript will render tasks here -->
+                <div id="task-list" class="task-list" aria-live="polite">
+                    <div class="empty-state">
+                        <div class="empty-illustration" aria-hidden="true">✎</div>
+                        <h3>No tasks yet</h3>
+                        <p>Add your first task and start making progress.</p>
+                    </div>
+                </div>
+
+                <div class="task-section-footer">
+                    <span>Make today count.</span>
+                    <span class="footer-star">✦</span>
+                </div>
+            </section>
+
+            <footer class="main-footer">
+                <p>Made with purpose. <strong>Powered by TaskMate.</strong></p>
+            </footer>
+
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
